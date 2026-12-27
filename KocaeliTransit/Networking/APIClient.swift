@@ -20,8 +20,8 @@ final class APIClient: APIClientProtocol {
 
     private let session: URLSession
 
-    init(session: URLSession = APIClient.makeSession()) {
-        self.session = session
+    init(session: URLSession? = nil) {
+        self.session = session ?? Self.makeSession()
     }
 
     /// Her istek için taze bir çözümleyici üretir. `JSONDecoder` `Sendable`

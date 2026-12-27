@@ -61,12 +61,27 @@ struct BusLine: Identifiable, Codable, Hashable, Sendable {
     }
 
     /// Hatta ait tüm duraklar (yön farkı gözetmeksizin, tekilleştirilmiş).
+    ///
+    /// Aynı fiziksel durak gidiş ve dönüşte farklı kimlik taşıyabildiğinden,
+    /// kimliğin yanı sıra ad ve konum birlikteliğine de bakılır.
     var allStops: [Stop] {
-        var seen = Set<String>()
+        struct Place: Hashable {
+            let name: String
+            let latitude: Double?
+            let longitude: Double?
+        }
+
+        var seenIDs = Set<String>()
+        var seenPlaces = Set<Place>()
         var result: [Stop] = []
         for direction in directions {
-            for stop in direction.stops where seen.insert(stop.id).inserted {
-                result.append(stop)
+            for stop in direction.stops {
+                let place = Place(name: stop.name, latitude: stop.latitude, longitude: stop.longitude)
+                let isNewID = seenIDs.insert(stop.id).inserted
+                let isNewPlace = seenPlaces.insert(place).inserted
+                if isNewID && isNewPlace {
+                    result.append(stop)
+                }
             }
         }
         return result

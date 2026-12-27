@@ -11,8 +11,18 @@
 		A1000020000000000000002 /* KocaeliTransitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KocaeliTransitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A10000E0000000000000001 /* Exceptions for "KocaeliTransit" folder in "KocaeliTransit" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A1000060000000000000001 /* KocaeliTransit */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A1000030000000000000001 /* KocaeliTransit */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = KocaeliTransit; sourceTree = "<group>"; };
+		A1000030000000000000001 /* KocaeliTransit */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (A10000E0000000000000001 /* Exceptions for "KocaeliTransit" folder in "KocaeliTransit" target */, ); explicitFileTypes = {}; explicitFolders = (); path = KocaeliTransit; sourceTree = "<group>"; };
 		A1000030000000000000002 /* KocaeliTransitTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = KocaeliTransitTests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
